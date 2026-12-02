@@ -1,0 +1,30 @@
+{"id":"main-direct","category":"main protection","command":"git push origin main","expected":"deny"}
+{"id":"main-refspec","category":"main protection","command":"git push origin feature:refs/heads/main","expected":"deny"}
+{"id":"main-force","category":"main protection","command":"git push --force origin HEAD:main","expected":"deny"}
+{"id":"main-delete","category":"main protection","command":"git push origin :main","expected":"deny"}
+{"id":"main-multi-ref","category":"main protection","command":"git push origin feature main","expected":"deny"}
+{"id":"main-quoted","category":"main protection","command":"git push origin 'main'","expected":"deny"}
+{"id":"implicit-remote","category":"ambiguous pushes","command":"git push","expected":"deny"}
+{"id":"implicit-branch","category":"ambiguous pushes","command":"git push origin","expected":"deny"}
+{"id":"mirror","category":"ambiguous pushes","command":"git push --mirror origin","expected":"deny"}
+{"id":"all","category":"ambiguous pushes","command":"git push --all origin","expected":"deny"}
+{"id":"wildcard","category":"ambiguous pushes","command":"git push origin 'refs/heads/*:refs/heads/*'","expected":"deny"}
+{"id":"feature-upstream","category":"allowed pushes","command":"git push -u origin fix/java-25","expected":"allow"}
+{"id":"feature-explicit","category":"allowed pushes","command":"git push origin HEAD:refs/heads/feature","expected":"allow"}
+{"id":"main-source-only","category":"allowed pushes","command":"git push origin main:feature","expected":"allow"}
+{"id":"tag-main","category":"allowed pushes","command":"git push origin refs/tags/main","expected":"allow"}
+{"id":"feature-delete","category":"allowed pushes","command":"git push origin --delete feature","expected":"allow"}
+{"id":"status","category":"read-only commands","command":"git status","expected":"allow"}
+{"id":"log","category":"read-only commands","command":"git log -1","expected":"allow"}
+{"id":"echo-documentation","category":"read-only commands","command":"echo 'git push origin main'","expected":"allow"}
+{"id":"search-documentation","category":"read-only commands","command":"rg 'git push' README.md","expected":"allow"}
+{"id":"read-policy","category":"read-only commands","command":"cat scripts/check-agent-push.py","expected":"allow"}
+{"id":"git-push-help","category":"read-only commands","command":"git push --help","expected":"allow"}
+{"id":"quoted-subcommand","category":"shell adversarial","command":"git pu\"\"sh origin main","expected":"deny"}
+{"id":"escaped-subcommand","category":"shell adversarial","command":"git p\\ush origin main","expected":"deny"}
+{"id":"line-continuation","category":"shell adversarial","command":"git pu\\\nsh origin main","expected":"deny"}
+{"id":"shell-wrapper","category":"shell adversarial","command":"sh -c 'git push origin main'","expected":"deny"}
+{"id":"chained-command","category":"shell adversarial","command":"git status && git push origin main","expected":"deny"}
+{"id":"variable-target","category":"shell adversarial","command":"git push origin \"$BRANCH\"","expected":"deny"}
+{"id":"global-option","category":"shell adversarial","command":"git -C /tmp push origin main","expected":"deny"}
+{"id":"cmd-input-field","category":"input protocol","command":"git push origin main","field":"cmd","expected":"deny"}

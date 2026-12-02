@@ -1,6 +1,33 @@
 # hello-app
 
-Set your GitHub OAuth credentials as environment variables, then run with Java 27:
+## Codex push guard
+
+The project's `.codex/hooks.json` registers a `PreToolUse` hook for shell commands.
+Review and trust it in Codex with `/hooks` (or Settings > Hooks) before use.
+It blocks direct pushes to `main`, deletions of `main`, implicit destinations,
+and broad pushes such as `--all` and `--mirror`. Use a standalone command with
+an explicit feature branch, such as `git push -u origin fix/java-25`.
+
+This is an agent guardrail, not a Git hook: manual terminal pushes are unaffected.
+It checks shell commands, not GitHub API tools, aliases, or commands hidden in
+scripts. The policy lives in `scripts/check-agent-push.py`.
+
+Run the labeled behavioral eval (including adversarial shell syntax):
+
+```sh
+python3 -B scripts/eval_push_guard.py
+```
+
+The evaluator feeds 30 cases from `evals/push-guard.jsonl` to the configured hook
+as JSON, without executing the candidate commands. It grades exact allow/deny
+decisions and writes per-case results, false allows, false denials, and source
+hashes to `build/evals/push-guard.json`. A mismatch or hook error exits nonzero.
+These are deterministic hook evals, not model-generated agent runs or a test of
+whether the current Codex session has trusted and activated the hook.
+
+## Run locally
+
+Set your GitHub OAuth credentials as environment variables, then run with Java 25:
 
 ```sh
 export GITHUB_CLIENT_ID='your-client-id'
@@ -33,7 +60,7 @@ GITHUB_CLIENT_SECRET = "your-client-secret"
 ```
 
 `mise.local.toml` is ignored by Git. Keep your actual credentials in that local
-file; the shared `mise.toml` configures Java 27.
+file; the shared `mise.toml` configures Java 25.
 
 From the project root, trust the configuration, install the configured tools, and
 start the application with the environment variables loaded:
