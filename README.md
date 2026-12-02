@@ -1,6 +1,6 @@
 # hello-app
 
-Set your GitHub OAuth credentials as environment variables, then run with Java 27:
+Set your GitHub OAuth credentials as environment variables, then run with Java 25:
 
 ```sh
 export GITHUB_CLIENT_ID='your-client-id'
@@ -33,7 +33,7 @@ GITHUB_CLIENT_SECRET = "your-client-secret"
 ```
 
 `mise.local.toml` is ignored by Git. Keep your actual credentials in that local
-file; the shared `mise.toml` configures Java 27.
+file; the shared `mise.toml` configures Java 25.
 
 From the project root, trust the configuration, install the configured tools, and
 start the application with the environment variables loaded:
