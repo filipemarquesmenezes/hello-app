@@ -1,5 +1,38 @@
 # hello-app
 
+## App architecture
+
+```mermaid
+flowchart TD
+    browser["Browser"]
+    github["GitHub OAuth"]
+    catFacts["catfact.ninja"]
+
+    subgraph app["hello-app · Spring Boot"]
+        security["Spring Security"]
+        welcome["Public welcome page · Thymeleaf"]
+        landing["Profile and task list · Thymeleaf"]
+        tasks["Task controller"]
+        catFact["Cat fact controller"]
+        store["In-memory task repository"]
+    end
+
+    browser -->|HTTP requests| security
+    security <-->|GitHub sign-in| github
+    security -->|GET /| welcome
+    security -->|GET /landing.html| landing
+    security -->|POST /tasks or task actions| tasks
+    security -->|GET /api/cat-fact| catFact
+    landing -->|Reads tasks| store
+    tasks -->|Creates, updates, or deletes tasks| store
+    catFact -->|GET /fact| catFacts
+```
+
+After GitHub sign-in, Spring Security redirects the browser to `/landing.html`.
+The landing page renders the GitHub profile and task list, then fetches a cat
+fact from `/api/cat-fact`. Task changes redirect back to the landing page.
+Tasks are stored in memory and cleared when the app restarts.
+
 ## Codex push guard
 
 The project's `.codex/hooks.json` registers a `PreToolUse` hook for shell commands.
