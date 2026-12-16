@@ -39,6 +39,15 @@ class HelloAppApplicationTests {
 	}
 
 	@Test
+	void actuatorHealthProbesArePublicAndReportUp() throws Exception {
+		for (String path : new String[]{"/actuator/health/liveness", "/actuator/health/readiness"}) {
+			mvc.perform(get(path))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.status").value("UP"));
+		}
+	}
+
+	@Test
 	void githubLoginStartsOnlyWhenRequested() throws Exception {
 		mvc.perform(get("/oauth2/authorization/github"))
 				.andExpect(status().is3xxRedirection())

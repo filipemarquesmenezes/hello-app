@@ -12,7 +12,7 @@ public class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers("/", "/welcome.html", "/login", "/error").permitAll()
+                        .requestMatchers("/", "/welcome.html", "/login", "/error", "/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2Login(login -> login
                         .loginPage("/welcome.html")
