@@ -57,6 +57,7 @@
         select { padding: 5px 8px; border: 1px solid #dde5ef; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
 
         .empty { text-align: center; color: #526079; padding: 16px 0; font-size: 14px; }
+        .footer { padding: 16px 32px; border-top: 1px solid #eef2f8; color: #526079; font-size: 12px; text-align: center; }
 
         @media (max-width: 700px) {
             body { padding: 16px; }
@@ -122,6 +123,7 @@
             </li>
         </ul>
     </section>
+    <footer class="footer">Version <span th:text="${appVersion}">unknown</span></footer>
 </main>
 <script>
     const catFact = document.getElementById('cat-fact');

@@ -94,7 +94,8 @@ class HelloAppApplicationTests {
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Sign out")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("data-url=\"/api/cat-fact\"")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Tasks")));
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Tasks")))
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Version <span>1.0</span>")));
 	}
 
 	@Test

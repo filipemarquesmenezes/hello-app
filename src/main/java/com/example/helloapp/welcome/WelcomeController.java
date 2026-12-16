@@ -3,6 +3,7 @@ package com.example.helloapp.welcome;
 import com.example.helloapp.task.Task;
 import com.example.helloapp.task.TaskRepository;
 import com.example.helloapp.task.TaskStatus;
+import org.springframework.boot.info.BuildProperties;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -17,9 +18,11 @@ import java.util.List;
 public class WelcomeController {
 
     private final TaskRepository taskRepository;
+    private final BuildProperties buildProperties;
 
-    public WelcomeController(TaskRepository taskRepository) {
+    public WelcomeController(TaskRepository taskRepository, BuildProperties buildProperties) {
         this.taskRepository = taskRepository;
+        this.buildProperties = buildProperties;
     }
 
     @GetMapping({"/", "/welcome.html", "/login"})
@@ -37,6 +40,7 @@ public class WelcomeController {
         model.addAttribute("githubId", user.getAttribute("id"));
         model.addAttribute("email", user.getAttribute("email"));
         model.addAttribute("avatarUrl", user.getAttribute("avatar_url"));
+        model.addAttribute("appVersion", buildProperties.getVersion());
 
         List<Task> tasks = taskRepository.findAll().stream()
                 .sorted(Comparator.comparing(Task::status).thenComparing(Task::description))

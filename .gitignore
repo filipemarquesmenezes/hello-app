@@ -37,3 +37,4 @@ out/
 .vscode/
 
 mise.local.toml
+k8s/hello-app-secret.yaml

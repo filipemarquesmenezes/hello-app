@@ -8,6 +8,10 @@ plugins {
 group = 'com.example.helloapp'
 version = '1.0'
 
+springBoot {
+	buildInfo()
+}
+
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)
